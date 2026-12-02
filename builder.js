@@ -361,7 +361,6 @@ const forbidden = new Set();
           it.choices.forEach(c => { c.imageKeyword = c.imageData = null; });
         }
         delete it.useChoiceImages;
-      }
       } else if (it.taskType === 'cloze_sentence') {
         it.promptImageKeyword = it.promptImageData = null;
         it.choices.forEach(c => { c.imageKeyword = c.imageData = null; });
