@@ -281,8 +281,18 @@
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:0.35rem;">
             ${item.choices.map((c, ci) => thumbHtml(c.imageData, c.label, idx, ci, true)).join('')}
           </div>`;
+      } else if (item.taskType === 'passage_comprehension') {
+        const showImgs = item.useChoiceImages ?? item.choices.some(c => c.imageData || c.imageKeyword);
+        visualBlock = `
+          <input type="text" class="editor-prompt-input prompt-text-in" value="${escapeHtml(item.promptText || '')}" placeholder="Short decodable passage &amp; question..." />
+          <label class="check-inline" style="font-size:0.78rem;margin:0 0 0.4rem;">
+            <input type="checkbox" class="passage-img-toggle" ${showImgs ? 'checked' : ''} /> Picture choices
+          </label>
+          ${showImgs ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:0.35rem;">
+            ${item.choices.map((c, ci) => thumbHtml(c.imageData, c.label, idx, ci, true)).join('')}
+          </div>` : ''}`;
       } else {
-        visualBlock = `<input type="text" class="editor-prompt-input prompt-text-in" value="${escapeHtml(item.promptText || '')}" placeholder="${item.taskType === 'cloze_sentence' ? 'Sentence with ____ blank...' : 'Short decodable passage & question...'}" />`;
+        visualBlock = `<input type="text" class="editor-prompt-input prompt-text-in" value="${escapeHtml(item.promptText || '')}" placeholder="Sentence with ____ blank..." />`;
       }
 
       const modeOpts = TASK_MODES.map(([val, lbl]) => `<option value="${val}" ${item.taskType === val ? 'selected' : ''}>${lbl}</option>`).join('');
@@ -333,6 +343,11 @@
       card.querySelector('.prompt-text-in')?.addEventListener('input', e => {
         item.promptText = e.target.value;
         ensureSafeCode(item, card);
+      });
+
+       card.querySelector('.passage-img-toggle')?.addEventListener('change', e => {
+        item.useChoiceImages = e.target.checked;
+        renderPreflightGrid();
       });
 
       card.querySelectorAll('.choice-tgt-radio').forEach(rad => {
