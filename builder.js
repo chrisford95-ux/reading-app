@@ -357,6 +357,11 @@ const forbidden = new Set();
         it.choices.forEach(c => { c.imageKeyword = c.imageData = null; });
       } else if (it.taskType === 'word_to_picture' || it.taskType === 'passage_comprehension') {
         it.promptImageKeyword = it.promptImageData = null;
+        if (it.taskType === 'passage_comprehension' && it.useChoiceImages === false) {
+          it.choices.forEach(c => { c.imageKeyword = c.imageData = null; });
+        }
+        delete it.useChoiceImages;
+      }
       } else if (it.taskType === 'cloze_sentence') {
         it.promptImageKeyword = it.promptImageData = null;
         it.choices.forEach(c => { c.imageKeyword = c.imageData = null; });
