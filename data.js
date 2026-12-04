@@ -341,10 +341,10 @@ function loadInitialState() {
   }
 
 /* -------------------- LOAD POLISHED SAMPLE LESSONS -------------------- */
-  const SAMPLE_VERSION = 3;
+  const SAMPLE_VERSION = 4;
   const SAMPLE_FILES = [
-    'samples/stage_1.json', 'samples/stage_2.json', 'samples/stage_3.json', 'samples/stage_4.json',
-    'samples/stage_5.json', 'samples/stage_6.json', 'samples/stage_7.json', 'samples/stage_8.json'
+    'stage_1.json', 'stage_2.json', 'stage_3.json', 'stage_4.json',
+    'stage_5.json', 'stage_6.json', 'stage_7.json', 'stage_8.json'
   ];
 
   async function syncBundledSamples() {
