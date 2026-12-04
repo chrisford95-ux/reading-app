@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#2563EB" />
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="#1D4ED8" />
+  <text x="256" y="320" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif" font-size="210" font-weight="800" letter-spacing="-6">CR</text>
+</svg>
