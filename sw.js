@@ -2,7 +2,7 @@
    ClearRead AAC — Offline Service Worker (sw.js)
    Pre-caches app shell + bundled samples; Network-First with Offline Fallback
    ========================================================================== */
-const CACHE_NAME = 'clearread-v1';
+const CACHE_NAME = 'clearread-v2';
 
 const CORE_ASSETS = [
   './',
@@ -18,14 +18,14 @@ const CORE_ASSETS = [
 ];
 
 const SAMPLE_ASSETS = [
-  './samples/stage_1.json',
-  './samples/stage_2.json',
-  './samples/stage_3.json',
-  './samples/stage_4.json',
-  './samples/stage_5.json',
-  './samples/stage_6.json',
-  './samples/stage_7.json',
-  './samples/stage_8.json'
+  './stage_1.json',
+  './stage_2.json',
+  './stage_3.json',
+  './stage_4.json',
+  './stage_5.json',
+  './stage_6.json',
+  './stage_7.json',
+  './stage_8.json'
 ];
 
 self.addEventListener('install', event => {
