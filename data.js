@@ -340,12 +340,53 @@ function loadInitialState() {
     }
   }
 
+/* -------------------- LOAD POLISHED SAMPLE LESSONS -------------------- */
+  const SAMPLE_VERSION = 3;
+  const SAMPLE_FILES = [
+    'samples/stage_1.json', 'samples/stage_2.json', 'samples/stage_3.json', 'samples/stage_4.json',
+    'samples/stage_5.json', 'samples/stage_6.json', 'samples/stage_7.json', 'samples/stage_8.json'
+  ];
+
+  async function syncBundledSamples() {
+    const needsSync = state.lessons.some(l =>
+      l.lessonMeta?.isStarter &&
+      (l.lessonMeta?.sampleVersion || 0) < SAMPLE_VERSION &&
+      (!l.lessonMeta?.userEdited || !l.lessonMeta?.sampleVersion)
+    );
+    if (!needsSync || location.protocol === 'file:') return;
+
+    const results = await Promise.allSettled(
+      SAMPLE_FILES.map(path => fetch(path, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)))
+    );
+
+    let updated = false;
+    results.forEach(res => {
+      if (res.status !== 'fulfilled' || !res.value?.lessonMeta?.lessonId) return;
+      const fresh = res.value;
+      fresh.lessonMeta.isStarter = true;
+      fresh.lessonMeta.userEdited = false;
+      fresh.lessonMeta.sampleVersion = SAMPLE_VERSION;
+
+      const idx = state.lessons.findIndex(l => l.lessonMeta?.lessonId === fresh.lessonMeta.lessonId);
+      if (idx >= 0 && (state.lessons[idx].lessonMeta?.sampleVersion || 0) < SAMPLE_VERSION) {
+        state.lessons[idx] = fresh;
+        updated = true;
+      }
+    });
+
+    if (updated) {
+      saveState();
+      renderLibrary();
+    }
+  }
+   
   /* -------------------- DOM EVENTS -------------------- */
  function initDataEvents() {
     document.body.classList.toggle('cvi-dark', Boolean(state.cviDarkMode));
     applyProfileTheme(getActiveProfile());
     renderProfiles();
     renderLibrary();
+    syncBundledSamples();
 
     document.getElementById('filter-lesson-stage')?.addEventListener('change', renderLibrary);
 
